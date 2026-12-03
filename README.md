@@ -10,6 +10,14 @@ Recent work on forced Navier–Stokes breakdown and the Riemann hypothesis has m
 
 Each point represents a model configuration. The shaded intervals concern fitted changes from the knot. Only five research theorems have two successful lower-range configurations, compared with 58 above the knot. The low-rank absence is part of what the data tell us. [Names, positions and support for each point](figures/model_points.csv).
 
+## Which comparisons change the interpretation?
+
+On the broad scale, correct numerical explanations first shorten and then lengthen. The same shape appears on the latent Bradley–Terry scale. Keeping only questions on which two contest-covered systems succeeded removes all 155 August, September and October questions. The upper-minus-lower slope changes from +0.559 to −0.145 before any additional restriction on systems. On those same 194 questions, keeping only the 24 contest-covered systems gives −1.480. This separates the choice of questions from the choice of solvers in a way that a change of calibration alone cannot. [Composition by edition](data/composition_editions.csv) · [conditional estimates and omissions](data/organization_diagnostics.csv) · [held-out error](data/shape_prediction.csv)
+
+![Slope changes on nested samples and the number of configurations at different positions on the ability scale](figures/composition.png)
+
+Of 273 matched formal proofs, 262 contain a reachable auxiliary declaration. Higher-ranked systems expose fewer units even in the helper-bearing comparison. The simultaneous interval for declaration count excludes zero, while the intervals for local width and kernel depth include zero. The function of a unit depends on its clients. The two controlled lemmas recover their build cost after 3–8 uses depending on route and accounting. In verified library edits, retained units also predict the realized compression score within libraries and systems. [Joint layer intervals](data/joint_layers.csv) · [all reuse horizons](data/reuse_horizons.csv) · [edit returns](data/edit_returns.csv)
+
 ## Findings and evidence
 
 | Scientific comparison | Observation | Evidence |
@@ -33,6 +41,7 @@ python -m pip install -r requirements.txt
 python analysis/reproduce.py
 python analysis/figures.py
 python analysis/atlas_figures.py
+python analysis/organization.py
 python analysis/check_synthesis.py
 ```
 
