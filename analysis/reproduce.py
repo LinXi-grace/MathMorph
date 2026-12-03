@@ -13,7 +13,7 @@ def main():
     assert len(z)==273 and z.item.nunique()==58 and z.model.nunique()==21
     raw = ["new_tokens","helper","top_width","top_depth","nodes","width","depth","area",
            "tree","kernel_depth","dag","reachable","reused_helpers","profitable_helpers","helper_calls",
-           "mathlib_direct_theorems","mathlib_theorems","top_nodes","auto_search"]
+           "mathlib_direct_theorems","mathlib_theorems","top_nodes","auto_search","mathlib_direct","mathlib_closure"]
     z[raw] = np.log1p(z[raw].astype(float))
     core = raw[:11]+["compression_log","kernel_log_expansion"]
     def lean(metrics, subset, **kwargs):
@@ -22,7 +22,7 @@ def main():
     lean(["top_width","top_depth","compression_log"],"topology",controls=("top_nodes","new_tokens"))
     lean(["top_width"],"identical",shape="hinge")
     lean(["reachable","reused_helpers","profitable_helpers","helper_calls","mathlib_direct_theorems",
-          "mathlib_theorems","auto_per_100"],"mechanisms")
+          "mathlib_theorems","mathlib_direct","mathlib_closure","auto_per_100"],"mechanisms")
     lean(["reachable"],"mechanisms",controls=("new_tokens","auto_search","mathlib_theorems"))
     q = pd.read_parquet(U / "answer_lengths.parquet")
     regress("ArXivMath answer length",q,["log_words"],"general",cross=True,shape="hinge",block="fold_key")
